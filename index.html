@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mafia God | دستیار گاد</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">♠</span>
+            </div>
+            <div class="header-info">
+                <h1>MAFIA GOD</h1>
+                <p>GODFATHER ASSIST</p>
+                <p>با این برنامه راحت مدیریت کن</p>
+            </div>
+            <div class="game-status">
+                <span class="status-dot"></span>
+                بازی شروع نشده
+            </div>
+        </header>
+
+        <main>
+            <section class="welcome"> 
+                <h2>! به دنیای مافیا خوش آمدی</h2>
+                <p>همه چیز تحت کنترل توعه، گاد</p>
+            </section>
+
+            <section class="stats">
+                <div class="stat-card">
+                    <span>👥</span>
+                    <p>پنل بازیکنان</p>
+                    <h2 id="totalPlayers">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>💚</span>
+                    <p>بازیکنان زنده</p>
+                    <h2 id="alivePlayers">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>💀</span>
+                    <p>بازیکنان مرده</p>
+                    <h2 id="deadPlayers">0</h2>
+                </div>
+            </section>
+
+            <section class="game-panel">
+                <div class="section-title">
+                    <h2>🎮 مدیریت بازی</h2>
+                </div>
+
+                <div class="game-buttons">
+                    <button class="btn night-btn" id="nightBtn"> 🌙 شروع شب </button>
+                    <button class="btn day-btn" id="dayBtn"> ☀️ شروع روز</button>
+                </div>
+
+                <div class="phase">
+                    <p>مرحله فعلی</p>
+                    <h2 id="phaseText">بازی شروع نشده</h2>
+                </div>
+            </section>
+
+            <section class="players-panel">
+                <div class="section-title">
+                    <h2>👥 مدیریت بازیکنان</h2>
+                </div>
+
+                <div class="add-player">
+                    <input type="text" id="playerName" placeholder="نام بازیکن را وارد کنید...">
+                    <button class="btn add-btn" id="addBtn">+ افزودن</button>
+                </div>
+
+                <div id="playersList" class="players-list">
+                    <p class="empty-message">! هنوز بازیکنی اضافه نشده است</p>
+                </div>
+            </section>
+
+            <section class="operations-panel" id="operationsPanel" hidden>
+                <div class="section-title">
+                    <h2>🌙 پنل عملیات شب</h2>
+                    <p>.تمام اتفاقات شب را از این قسمت مدیریت کن</p>
+                </div>
+
+                <div class="operation-card">
+                    <h3>🔫 عملیات مافیا</h3>
+                    <label for="mafiaTarget">هدف مافیا:</label>
+
+                    <select id="mafiaTarget">
+                        <option value="">انتخاب بازیکن...</option>
+                    </select>
+                    <button class="btn mafia-btn" id="mafiaAction">ثبت هدف مافیا</button>
+                </div>
+
+                <div class="operation-card">
+                    <h3>💊 عملیات دکتر</h3>
+                    <label for="doctorTarget">بازیکن نجات‌یافته:</label>
+
+                    <select id="doctorTarget">
+                        <option value="">انتخاب بازیکن...</option>
+                    </select>
+                    <button class="btn doctor-btn" id="doctorAction">ثبت نجات دکتر</button>
+                </div>
+
+                <div class="operation-card">
+                    <h3>🔍 استعلام کارآگاه</h3>
+                    <label for="detectiveTarget">بازیکن مورد استعلام:</label>
+
+                    <select id="detectiveTarget">
+                        <option value="">انتخاب بازیکن...</option>
+                    </select>
+                    <button class="btn detective-btn" id="detectiveAction">انجام استعلام</button>
+                    <div id="detectiveResult" class="operation-result"></div>
+                </div>
+
+                <div class="operation-card">
+                      <h3>🎯 عملیات تک‌تیرانداز</h3>
+                      <label for="sniperTarget">هدف شلیک:</label>
+
+                      <select id="sniperTarget">
+                        <option value="">انتخاب بازیکن...</option>
+                      </select>
+                      <button class="btn sniper-btn" id="sniperAction">ثبت شلیک</button>
+                      <button class="btn sniper-skip-btn" id="sniperSkipAction">ثبت عدم شلیک</button>
+                </div>
+
+                <div class="night-summary">
+                    <h3>📋 خلاصه عملیات شب</h3>
+                    <div id="nightSummary">
+                        .هنوز عملیاتی ثبت نشده است
+                    </div>
+                </div>
+            </section>
+
+            <section class="events-panel">
+                <div class="section-title">
+                    <h2>📜 دفتر اتفاقات</h2>
+                </div>
+
+                <div id="eventsList" class="events-list">
+                    <p class="empty-message">! هنوز اتفاقی ثبت نشده است</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>MAFIA GOD V1.0.0</p>
+            <p>❤️ ساخته شده توسط علی اصغریان</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,536 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Vazirmatn", sans-serif;
+    background: #0c0d16;
+    color: #fff;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    transition: 0.25s;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+}
+
+button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    transform: none;
+    filter: none;
+}
+
+.app {
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* Header */
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 22px;
+    background: #151724;
+    border: 1px solid #292b40;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #ff414d, #8d173b);
+    border-radius: 15px;
+    box-shadow: 0 0 25px #ff414d44;
+}
+
+.logo-icon {
+    font-size: 35px;
+}
+
+.header-info {
+    flex: 1;
+}
+
+.header-info h1 {
+    font-size: 25px;
+    letter-spacing: 2px;
+    color: #ff4c5b;
+}
+
+.header-info p {
+    color: #888da5;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.game-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #aaa;
+    font-size: 12px;
+    background: #202233;
+    padding: 10px 14px;
+    border-radius: 20px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: #f5a623;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #f5a623;
+}
+
+/* Welcome */
+
+.welcome {
+    background: linear-gradient(120deg, #35172c, #191a30, #151724);
+    border: 1px solid #4c2947;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.welcome h2 {
+    color: #ff6478;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: #aaa;
+    font-size: 13px;
+}
+
+/* Stats */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: #151724;
+    border: 1px solid #292b40;
+    border-radius: 13px;
+    padding: 18px;
+    text-align: center;
+}
+
+.stat-card span {
+    font-size: 25px;
+}
+
+.stat-card p {
+    color: #999;
+    font-size: 12px;
+    margin: 8px 0;
+}
+
+.stat-card h2 {
+    font-size: 27px;
+    color: #fff;
+}
+
+/* Panels */
+
+.game-panel,
+.players-panel,
+.operations-panel,
+.events-panel {
+    background: #151724;
+    border: 1px solid #292b40;
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    margin-bottom: 18px;
+}
+
+.section-title h2 {
+    font-size: 17px;
+    color: #f4f4f8;
+}
+
+.section-title p {
+    color: #888;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+/* Game Buttons */
+
+.game-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 20px;
+    border-radius: 9px;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.night-btn {
+    background: #8e2948;
+    flex: 1;
+}
+
+.day-btn {
+    background: #b17a28;
+    flex: 1;
+}
+
+.phase {
+    margin-top: 20px;
+    padding: 15px;
+    background: #202233;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.phase p {
+    color: #888;
+    font-size: 12px;
+}
+
+.phase h2 {
+    color: #ff5666;
+    margin-top: 5px;
+    font-size: 21px;
+}
+
+/* Add Player */
+
+.add-player {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.add-player input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    background: #202233;
+    border: 1px solid #35384e;
+    border-radius: 9px;
+    color: white;
+    outline: none;
+    font-size: 13px;
+}
+
+.add-player input:focus {
+    border-color: #ff4c5b;
+    box-shadow: 0 0 10px #ff414d22;
+}
+
+.add-btn {
+    background: #a52e3b;
+}
+
+/* Players */
+
+.players-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.player-card {
+    background: #202233;
+    border: 1px solid #34364b;
+    border-radius: 11px;
+    padding: 15px;
+    transition: 0.2s;
+}
+
+.player-card:hover {
+    border-color: #ff4c5b88;
+    transform: translateY(-2px);
+}
+
+.player-card h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.role-select {
+    width: 100%;
+    padding: 10px;
+    background: #151724;
+    color: white;
+    border: 1px solid #41445a;
+    border-radius: 8px;
+    outline: none;
+    margin-bottom: 10px;
+}
+
+.role-select:focus {
+    border-color: #ff4c5b;
+}
+
+.player-card p {
+    color: #aaa;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.delete-btn {
+    background: #742b3b;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 7px;
+    font-size: 11px;
+}
+
+.empty-message {
+    color: #777;
+    font-size: 13px;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Night Operations */
+
+.operations-panel {
+    margin-top: 22px;
+}
+
+.operations-panel[hidden] {
+    display: none !important;
+}
+
+.operations-panel .section-title {
+    grid-column: 1 / -1;
+}
+
+.operation-card {
+    background: #202233;
+    border: 1px solid #34364b;
+    padding: 18px;
+    border-radius: 12px;
+    margin-top: 14px;
+}
+
+.operation-card h3 {
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.operation-card label {
+    display: block;
+    font-size: 12px;
+    color: #aaa;
+    margin-bottom: 8px;
+}
+
+.operation-card select {
+    width: 100%;
+    padding: 12px;
+    background: #151724;
+    color: white;
+    border: 1px solid #41445a;
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    margin-bottom: 12px;
+}
+
+.operation-card select:focus {
+    border-color: #ff414d;
+}
+
+.operation-card select option {
+    background: #151724;
+}
+
+.operation-card button {
+    width: 100%;
+}
+
+.mafia-btn {
+    background: #a52e3b;
+}
+
+.doctor-btn {
+    background: #16865b;
+}
+
+.detective-btn {
+    background: #315dba;
+}
+
+.sniper-btn {
+    background: #a36a24;
+}
+
+.sniper-skip-btn {
+    background: #55556b;
+    margin-top: 8px;
+}
+
+.operation-result {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #151724;
+    font-size: 13px;
+    display: none;
+}
+
+.operation-result.show {
+    display: block;
+}
+
+/* Night Summary */
+
+.night-summary {
+    background: #10121e;
+    border: 1px solid #34364b;
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 18px;
+}
+
+.night-summary h3 {
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.night-summary p {
+    color: #aaa;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* Events */
+
+.events-list p {
+    background: #202233;
+    border: 1px solid #303247;
+    border-radius: 7px;
+    padding: 10px;
+    margin-bottom: 8px;
+    color: #ccc;
+    font-size: 12px;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+    font-size: 11px;
+}
+
+footer p + p {
+    margin-top: 7px;
+    color: #ff6478;
+}
+
+/* Responsive */
+
+@media (min-width: 700px) {
+    .operations-panel {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .operations-panel > .section-title,
+    .operations-panel > .night-summary {
+        grid-column: 1 / -1;
+    }
+
+    .operation-card {
+        margin-top: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .header {
+        padding: 15px;
+    }
+
+    .header-info h1 {
+        font-size: 20px;
+    }
+
+    .game-status {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .stats {
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 12px 5px;
+    }
+
+    .stat-card p {
+        font-size: 10px;
+    }
+
+    .stat-card h2 {
+        font-size: 22px;
+    }
+
+    .players-list {
+        grid-template-columns: 1fr;
+    }
+
+    .game-panel,
+    .players-panel,
+    .operations-panel,
+    .events-panel {
+        padding: 15px;
+    }
+
+    .add-player {
+        flex-direction: column;
+    }
+
+    .add-btn {
+        width: 100%;
+    }
+}
