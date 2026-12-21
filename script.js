@@ -462,7 +462,7 @@ detectiveAction.addEventListener("click", function() {
             result = "👍 مافیا"
         }
     } else if (target.role === "مافیای ساده") {
-        result = "مافیا"
+        result = "👍 مافیا"
     } else {
         result = "👎 شهروند"
     }
