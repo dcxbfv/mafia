@@ -1,4 +1,3 @@
-
 * {
     margin: 0;
     padding: 0;
@@ -265,7 +264,7 @@ button:disabled {
 
 .players-list {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px;
 }
 
@@ -460,6 +459,13 @@ footer {
 footer p + p {
     margin-top: 7px;
     color: #ff6478;
+    font-weight: 900;
+    animation:dev linear 4s infinite;
+}
+@keyframes dev {
+    100% {
+        transform: scale(1.2);
+    }
 }
 
 /* Responsive */
@@ -533,4 +539,41 @@ footer p + p {
     .add-btn {
         width: 100%;
     }
+}
+details {
+    background: #151a2e;
+    border: 1px solid #27f5ed;
+    border-radius: 12px;
+    margin: 20px 0;
+    overflow: hidden;
+}
+
+details summary {
+    padding: 16px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 700;
+    color: #27f5ed;
+    user-select: none;
+    transition: 0.3s;
+}
+
+details summary:hover {
+    background: #202842;
+    color: #ff42c8;
+}
+
+details summary::marker {
+    color: #ff42c8;
+}
+
+details[open] summary {
+    border-bottom: 1px solid #27f5ed;
+}
+
+details .players-panel {
+    padding: 20px;
+    border: none;
+    margin: 0;
+    background: transparent;
 }
