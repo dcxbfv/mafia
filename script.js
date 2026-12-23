@@ -1,4 +1,3 @@
-
 let players = []
 let phase = "شروع نشده"
 let dayCount = 0
@@ -134,7 +133,8 @@ function renderPlayers() {
             <h3>${escapeHTML(player.name)}</h3>
             <p>${player.status === "alive" ? "💚 زنده" : "💀 مرده"}</p>
             <p>نقش: ${escapeHTML(player.role || "تعیین نشده")}</p>
-            ${player.pendingDeath ? "<p>⚠️ در انتظار حذف</p>" : ""}
+            ${player.pendingDeath ? "<p>⚠️ در انتظار مرگ</p>" : ""}
+            ${player.role === "تک تیرانداز" ? `<p>${player.shield ? "🛡️ سپر فعال" : "❌ سپر مصرف شده"}</p>` : ""}
             ${player.role === "رئیس مافیا" ? `<p>تعداد تیرهای تک‌تیرانداز: ${player.sniperHits}</p>` : ""}
 
             <select class="role-select" data-id="${player.id}">
@@ -172,7 +172,8 @@ function addPlayer() {
         role: "",
         status: "alive",
         pendingDeath: false,
-        sniperHits: 0
+        sniperHits: 0,
+        shield: true
     })
 
     playerName.value = ""
@@ -278,9 +279,7 @@ function updatePendingDeaths() {
     if (sniper && target) {
         if (target.role === "مافیای ساده") {
             target.pendingDeath = true
-        } else if (
-            target.role !== "رئیس مافیا"
-        ) {
+        } else if (target.role !== "رئیس مافیا") {
             sniper.pendingDeath = true
         }
     }
@@ -456,15 +455,15 @@ detectiveAction.addEventListener("click", function() {
 
     if (target.role === "رئیس مافیا") {
         if (!bossChecked) {
-            result = "👎 شهروند"
+            result = "شهروند 👎"
             bossChecked = true
         } else {
-            result = "👍 مافیا"
+            result = "مافیا 👍"
         }
     } else if (target.role === "مافیای ساده") {
-        result = "👍 مافیا"
+        result = "مافیا 👍"
     } else {
-        result = "👎 شهروند"
+        result = "شهروند 👎"
     }
 
     detectiveResult.textContent = `نتیجه استعلام ${target.name}: ${result}`
@@ -501,7 +500,7 @@ sniperAction.addEventListener("click", function() {
     sniperSkipAction.disabled = true
 
     if (target.role === "رئیس مافیا") {
-        logEvent(`🎯 تک‌تیرانداز رئیس مافیا را هدف گرفت.`)
+        logEvent("🎯 تک‌تیرانداز رئیس مافیا را هدف گرفت.")
     } else if (target.role === "مافیای ساده") {
         logEvent(`🎯 تک‌تیرانداز ${target.name}، مافیای ساده را هدف گرفت.`)
     } else {
@@ -542,7 +541,27 @@ dayBtn.addEventListener("click", function() {
 
     const sniper = getSniperPlayer()
     const sniperTargetPlayer = getTarget(nightActions.sniperTargetId)
+    const mafiaTargetPlayer = getTarget(nightActions.mafiaTargetId)
+    const doctorSavedPlayer = getTarget(nightActions.doctorSaveId)
 
+    // سپر تک‌تیرانداز فقط در برابر حمله مافیا عمل می‌کند
+    if (
+        mafiaTargetPlayer &&
+        mafiaTargetPlayer.role === "تک تیرانداز"
+    ) {
+        if (
+            doctorSavedPlayer &&
+            doctorSavedPlayer.id == mafiaTargetPlayer.id
+        ) {
+            logEvent("💚 دکتر تک‌تیرانداز را نجات داد؛ سپر او باقی ماند.")
+        } else if (mafiaTargetPlayer.shield) {
+            mafiaTargetPlayer.shield = false
+            mafiaTargetPlayer.pendingDeath = false
+            logEvent("🛡️ سپر تک‌تیرانداز فعال شد و او از حمله مافیا جان سالم به در برد!")
+        }
+    }
+
+    // بررسی شلیک تک‌تیرانداز
     if (sniper && sniperTargetPlayer) {
         if (sniperTargetPlayer.role === "رئیس مافیا") {
             sniperTargetPlayer.sniperHits++
@@ -562,12 +581,9 @@ dayBtn.addEventListener("click", function() {
         }
     }
 
-    const mafiaTargetPlayer = getTarget(nightActions.mafiaTargetId)
-    const doctorSavedPlayer = getTarget(nightActions.doctorSaveId)
-
     if (
         mafiaTargetPlayer &&
-        nightActions.mafiaTargetId == nightActions.doctorSaveId
+        mafiaTargetPlayer.id == nightActions.doctorSaveId
     ) {
         logEvent(`💚 دکتر توانست ${doctorSavedPlayer.name} را از حمله مافیا نجات دهد.`)
     }
